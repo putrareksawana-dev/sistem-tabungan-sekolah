@@ -5,13 +5,19 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TuController;
 use App\Http\Controllers\AuditorController;
 use App\Http\Controllers\OwnerController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
     return view('auth.login');
 });
 
 // Group Auth: Harus login dulu baru bisa akses rute di bawah ini
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth'])->group(function () {    
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit'); // Edit profile
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update'); // Update profile
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy'); // Hapus akun
+    // -----------------------------------------------------------
 
     // 1. Pintu Masuk Utama (Redirector)
     Route::get('/dashboard', DashboardController::class)->name('dashboard');

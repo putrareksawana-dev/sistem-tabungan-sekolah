@@ -12,7 +12,7 @@ class TuController extends Controller
     public function index()
     {
         // Ambil data laporan milik user yang sedang login
-        $reports = Report::where('user_id', Auth::id()) 
+        $reports = Report::where('user_id', Auth::id())
             ->latest()
             ->get();
 
@@ -24,9 +24,8 @@ class TuController extends Controller
         // 1. Simpan file bukti transaksi ke storage/app/public/proofs
         $path = $request->file('proof_image')->store('proofs', 'public');
 
-        // 2. Ambil data user yang login
         /** @var \App\Models\User $user */
-        $user = Auth::user();
+        $user = Auth::user(); //2. Ambil data user yang login
 
         // 3. Simpan data laporan ke database
         Report::create([
