@@ -24,6 +24,7 @@ class TuController extends Controller
         // 1. Simpan file bukti transaksi ke storage/app/public/proofs
         $path = $request->file('proof_image')->store('proofs', 'public');
 
+        // 2. Ambil data user yang login
         /** @var \App\Models\User $user */
         $user = Auth::user(); //2. Ambil data user yang login
 
