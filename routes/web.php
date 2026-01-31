@@ -1,7 +1,38 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\TuController;
+use App\Http\Controllers\AuditorController;
+use App\Http\Controllers\OwnerController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('auth.login');
 });
+
+// Group Auth: Harus login dulu baru bisa akses rute di bawah ini
+Route::middleware(['auth'])->group(function () {
+
+    // 1. Pintu Masuk Utama (Redirector)
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
+    // 2. Area TU
+    Route::middleware('role:tu')->prefix('tu')->name('tu.')->group(function () {
+        Route::get('/', [TuController::class, 'index'])->name('dashboard');
+        Route::post('/store', [TuController::class, 'store'])->name('store');
+    });
+
+    // 3. Area Auditor
+    Route::middleware('role:auditor')->prefix('auditor')->name('auditor.')->group(function () {
+        Route::get('/', [AuditorController::class, 'index'])->name('dashboard');
+        Route::patch('/approve/{id}', [AuditorController::class, 'approve'])->name('approve');
+        Route::get('/pdf', [AuditorController::class, 'downloadPdf'])->name('pdf');
+    });
+
+    // 4. Area Owner
+    Route::middleware('role:owner')->prefix('owner')->name('owner.')->group(function () {
+        Route::get('/', [OwnerController::class, 'index'])->name('dashboard');
+    });
+});
+
+require __DIR__ . '/auth.php';
