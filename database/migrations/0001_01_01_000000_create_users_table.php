@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Migrations\Migration; // Menggunakan kelas Migration dari Laravel
+use Illuminate\Database\Schema\Blueprint; // Menggunakan kelas Blueprint untuk mendefinisikan struktur tabel
+use Illuminate\Support\Facades\Schema; // Menggunakan Schema Facade untuk operasi skema database
 
 return new class extends Migration
 {
@@ -11,38 +11,43 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Tabel pengguna
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->rememberToken();
-            $table->timestamps();
+            $table->id(); // Primary Key
+            $table->string('name'); // Menyimpan nama pengguna
+            $table->string('email')->unique(); // Menyimpan email pengguna
+            $table->timestamp('email_verified_at')->nullable(); // Verifikasi email
+            $table->string('password'); // Menyimpan password yang sudah di-hash
+            $table->enum('role', ['tu', 'auditor', 'owner'])->default('tu'); // Role pengguna
+            $table->foreignId('branch_id')->nullable(); // Relasi ke tabel cabang
+            $table->rememberToken(); // Token untuk "remember me"
+            $table->timestamps(); // Timestamps (created_at & updated_at)
         });
-
+        // Tabel untuk reset password
         Schema::create('password_reset_tokens', function (Blueprint $table) {
-            $table->string('email')->primary();
-            $table->string('token');
-            $table->timestamp('created_at')->nullable();
+            $table->string('email')->primary(); // Email pengguna
+            $table->string('token'); // Token reset password
+            $table->timestamp('created_at')->nullable(); // Waktu pembuatan token
         });
-
+        // Tabel sesi pengguna
         Schema::create('sessions', function (Blueprint $table) {
-            $table->string('id')->primary();
-            $table->foreignId('user_id')->nullable()->index();
-            $table->string('ip_address', 45)->nullable();
-            $table->text('user_agent')->nullable();
-            $table->longText('payload');
-            $table->integer('last_activity')->index();
+            $table->string('id')->primary(); // ID sesi
+            $table->foreignId('user_id')->nullable()->index(); // Relasi ke pengguna
+            $table->string('ip_address', 45)->nullable(); // Alamat IP pengguna
+            $table->text('user_agent')->nullable(); // User agent browser
+            $table->longText('payload'); // Data sesi
+            $table->integer('last_activity')->index(); // Waktu aktivitas terakhir
         });
     }
 
     /**
      * Reverse the migrations.
      */
+
+    // Menghapus tabel jika rollback
     public function down(): void
     {
-        Schema::dropIfExists('users');
+        Schema::dropIfExists('users');  
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
     }
