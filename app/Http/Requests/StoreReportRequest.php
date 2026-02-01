@@ -10,7 +10,7 @@ class StoreReportRequest extends FormRequest
      * Determine if the user is authorized to make this request.
      */
     // Fungsi ini akan dijalankan SETELAH validasi data (required, numeric, dll) lolos
-    public function withValidator($validator)
+  /*  public function withValidator($validator)
     {
         $validator->after(function ($validator) {
             $currentHour = (int) now()->format('H'); // Ambil jam sekarang sebagai Angka (Integer)
@@ -19,6 +19,7 @@ class StoreReportRequest extends FormRequest
             }
         });
     }
+        */ 
     public function authorize(): bool
     {
         return true; // Semua user yang login boleh mengirim laporan
@@ -34,6 +35,7 @@ class StoreReportRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'nasabah_id' => 'required|exists:nasabahs,id',
             'amount' => 'required|numeric|min:1000', // Minimal 1000
             'description' => 'required|string|max:255', // Maksimal 255 karakter
             'proof_image' => 'required|image|mimes:png,jpg,jpeg|max:8048', // Maksimal 8MB

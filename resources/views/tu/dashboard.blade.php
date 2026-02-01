@@ -12,6 +12,17 @@
 
                 <form action="{{ route('tu.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                     @csrf
+                    <div>
+                        <label class="block font-medium text-sm text-gray-700">Pilih Nasabah (Penabung)</label>
+                        <select name="nasabah_id" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                            <option value="">-- Pilih Nasabah --</option>
+                            @foreach($nasabahs as $nasabah)
+                                <option value="{{ $nasabah->id }}">
+                                    {{ $nasabah->name }} - (Rek: {{ $nasabah->account_number }})
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
 
                     <div>
                         <label class="block font-medium text-sm text-gray-700">Jumlah Uang (Rp)</label>
@@ -36,12 +47,48 @@
                 </form>
             </div>
 
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-8">
+    
+    <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-blue-500">
+        <div class="p-6">
+            <div class="text-gray-500 text-sm font-medium">Total Hari Ini</div>
+            <div class="mt-2 text-2xl font-bold text-gray-900">
+                Rp {{ number_format($dailyTotal) }}
+            </div>
+            <div class="text-xs text-gray-400 mt-1">{{ now()->translatedFormat('d F Y') }}</div>
+        </div>
+    </div>
+
+    <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-green-500">
+        <div class="p-6">
+            <div class="text-gray-500 text-sm font-medium">Total Minggu Ini</div>
+            <div class="mt-2 text-2xl font-bold text-gray-900">
+                Rp {{ number_format($weeklyTotal) }}
+            </div>
+            <div class="text-xs text-gray-400 mt-1">Senin - Minggu</div>
+        </div>
+    </div>
+
+    <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-purple-500">
+        <div class="p-6">
+            <div class="text-gray-500 text-sm font-medium">Total Bulan Ini</div>
+            <div class="mt-2 text-2xl font-bold text-gray-900">
+                Rp {{ number_format($monthlyTotal) }}
+            </div>
+            <div class="text-xs text-gray-400 mt-1">{{ now()->translatedFormat('F Y') }}</div>
+        </div>
+    </div>
+
+</div>
+
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                 <h3 class="text-lg font-bold mb-4 text-gray-900 border-b pb-2">🕒 Riwayat Laporan Saya</h3>
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
+                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nomor Rekening</th>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal</th>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jumlah</th>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
@@ -51,6 +98,8 @@
                         <tbody class="bg-white divide-y divide-gray-200">
                             @forelse($reports as $report)
                             <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $report->nasabah->name }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $report->nasabah->account_number}}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $report->transaction_date->translatedFormat('l, d-m-Y , H:i') }} WIB</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-800">Rp {{ number_format($report->amount) }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">

@@ -20,4 +20,8 @@ class Report extends Model
     {
         return $this->belongsTo(Branch::class);
     }
+    public function nasabah()
+    {
+        return $this->belongsTo(Nasabah::class);
+    }
 }

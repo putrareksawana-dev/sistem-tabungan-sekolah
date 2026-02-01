@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\User;// Import model User
 use App\Models\Branch; // Import model Branch
+use App\Models\Nasabah; // Import model Nasabah
 use Illuminate\Support\Facades\Hash; // Untuk hashing password
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -72,6 +73,18 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password'),
             'role' => 'tu',
             'branch_id' => 4 // Terikat ke Cabang 4
+        ]);
+
+        Nasabah::create([
+            'branch_id' => 1,
+            'name' => 'Siti Aminah',
+            'account_number' => '1001-2024-002',
+        ]);
+
+        Nasabah::create([
+            'branch_id' => 3,
+            'name' => 'Sita',
+            'account_number' => '1001-2024-003',
         ]);
     }
 }
