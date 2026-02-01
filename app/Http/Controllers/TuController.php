@@ -4,9 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreReportRequest;
+use App\Http\Requests\StoreMutationRequest;
+use Illuminate\Http\Request;
+use App\Models\Branch;
 use App\Models\Report;
 use App\Models\Nasabah;
+use App\Models\NasabahMutation;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpKernel\HttpCache\Store;
 
 class TuController extends Controller
 {
@@ -20,6 +25,7 @@ class TuController extends Controller
             ->get();
 
         $nasabahs = Nasabah::where('branch_id', Auth::user()->branch_id)->get(); // Ambil nasabah di cabang user
+        $branches = Branch::where('id', '!=', Auth::user()->branch_id)->get(); // Ambil cabang selain cabang user
 
         // A. Total Hari Ini
         $dailyTotal = Report::where('user_id', $userId)
@@ -37,12 +43,20 @@ class TuController extends Controller
             ->whereYear('transaction_date', now()->year)
             ->sum('amount');
 
+        // Ambil data pengajuan mutasi nasabah yang dibuat oleh user ini
+        $mutations = NasabahMutation::where('requested_by', $userId)
+            ->with(['nasabah', 'toBranch'])
+            ->latest()
+            ->get();
+
         return view('tu.dashboard', compact(
             'reports',
             'nasabahs',
             'dailyTotal',
             'weeklyTotal',
-            'monthlyTotal'
+            'monthlyTotal',
+            'mutations',
+            'branches'
         )); // Kirim data ke view
     }
 
@@ -68,5 +82,35 @@ class TuController extends Controller
         ]);
 
         return back()->with('success', 'Laporan berhasil dikirim!');
+    }
+
+    public function createMutation()
+    {
+        // Ambil nasabah di cabang sendiri
+        $nasabahs = Nasabah::where('branch_id', Auth::user()->branch_id)->get();
+
+        // Ambil daftar cabang TUJUAN (Selain cabang sendiri)
+        $branches = Branch::where('id', '!=', Auth::user()->branch_id)->get();
+
+        return view('tu.mutation', compact('nasabahs', 'branches'));
+    }
+
+    // 2. Simpan Pengajuan (Surat Request)
+    public function storeMutation(StoreMutationRequest $request)
+    {
+        // 1. Ambil data nasabah
+        $nasabah = Nasabah::findOrFail($request->nasabah_id);
+
+        // 2. Simpan (Tanpa mikirin validasi lagi, karena sudah dicek di StoreMutationRequest)
+        NasabahMutation::create([
+            'nasabah_id' => $nasabah->id,
+            'from_branch_id' => $nasabah->branch_id,
+            'to_branch_id' => $request->to_branch_id,
+            'requested_by' => Auth::id(),
+            'reason' => $request->reason,
+            'status' => 'pending'
+        ]);
+
+        return back()->with('success', 'Pengajuan pindah berhasil dikirim! Menunggu persetujuan Auditor.');
     }
 }

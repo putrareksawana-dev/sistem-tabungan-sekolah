@@ -12,7 +12,7 @@ Route::get('/', function () {
 });
 
 // Group Auth: Harus login dulu baru bisa akses rute di bawah ini
-Route::middleware(['auth'])->group(function () {    
+Route::middleware(['auth'])->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit'); // Edit profile
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update'); // Update profile
@@ -26,6 +26,9 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware('role:tu')->prefix('tu')->name('tu.')->group(function () {
         Route::get('/', [TuController::class, 'index'])->name('dashboard');
         Route::post('/store', [TuController::class, 'store'])->name('store');
+        // 5. FITUR MUTASI (PINDAH CABANG) ===
+        Route::get('/mutasi', [TuController::class, 'createMutation'])->name('mutation.create');
+        Route::post('/mutasi', [TuController::class, 'storeMutation'])->name('mutation.store');
     });
 
     // 3. Area Auditor

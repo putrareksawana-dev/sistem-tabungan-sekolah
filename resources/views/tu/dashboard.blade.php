@@ -7,6 +7,7 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 mb-6">
                 <h3 class="text-lg font-bold mb-4 text-gray-900 border-b pb-2">📄 Input Setoran Baru</h3>
 
@@ -17,9 +18,9 @@
                         <select name="nasabah_id" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                             <option value="">-- Pilih Nasabah --</option>
                             @foreach($nasabahs as $nasabah)
-                                <option value="{{ $nasabah->id }}">
-                                    {{ $nasabah->name }} - (Rek: {{ $nasabah->account_number }})
-                                </option>
+                            <option value="{{ $nasabah->id }}">
+                                {{ $nasabah->name }} - (Rek: {{ $nasabah->account_number }})
+                            </option>
                             @endforeach
                         </select>
                     </div>
@@ -48,46 +49,44 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-8">
-    
-    <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-blue-500">
-        <div class="p-6">
-            <div class="text-gray-500 text-sm font-medium">Total Hari Ini</div>
-            <div class="mt-2 text-2xl font-bold text-gray-900">
-                Rp {{ number_format($dailyTotal) }}
+                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-blue-500">
+                    <div class="p-6">
+                        <div class="text-gray-500 text-sm font-medium">Total Hari Ini</div>
+                        <div class="mt-2 text-2xl font-bold text-gray-900">
+                            Rp {{ number_format($dailyTotal) }}
+                        </div>
+                        <div class="text-xs text-gray-400 mt-1">{{ now()->translatedFormat('d F Y') }}</div>
+                    </div>
+                </div>
+
+                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-green-500">
+                    <div class="p-6">
+                        <div class="text-gray-500 text-sm font-medium">Total Minggu Ini</div>
+                        <div class="mt-2 text-2xl font-bold text-gray-900">
+                            Rp {{ number_format($weeklyTotal) }}
+                        </div>
+                        <div class="text-xs text-gray-400 mt-1">Senin - Minggu</div>
+                    </div>
+                </div>
+
+                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-purple-500">
+                    <div class="p-6">
+                        <div class="text-gray-500 text-sm font-medium">Total Bulan Ini</div>
+                        <div class="mt-2 text-2xl font-bold text-gray-900">
+                            Rp {{ number_format($monthlyTotal) }}
+                        </div>
+                        <div class="text-xs text-gray-400 mt-1">{{ now()->translatedFormat('F Y') }}</div>
+                    </div>
+                </div>
             </div>
-            <div class="text-xs text-gray-400 mt-1">{{ now()->translatedFormat('d F Y') }}</div>
-        </div>
-    </div>
 
-    <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-green-500">
-        <div class="p-6">
-            <div class="text-gray-500 text-sm font-medium">Total Minggu Ini</div>
-            <div class="mt-2 text-2xl font-bold text-gray-900">
-                Rp {{ number_format($weeklyTotal) }}
-            </div>
-            <div class="text-xs text-gray-400 mt-1">Senin - Minggu</div>
-        </div>
-    </div>
-
-    <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-purple-500">
-        <div class="p-6">
-            <div class="text-gray-500 text-sm font-medium">Total Bulan Ini</div>
-            <div class="mt-2 text-2xl font-bold text-gray-900">
-                Rp {{ number_format($monthlyTotal) }}
-            </div>
-            <div class="text-xs text-gray-400 mt-1">{{ now()->translatedFormat('F Y') }}</div>
-        </div>
-    </div>
-
-</div>
-
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 mb-8">
                 <h3 class="text-lg font-bold mb-4 text-gray-900 border-b pb-2">🕒 Riwayat Laporan Saya</h3>
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama</th>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nomor Rekening</th>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal</th>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jumlah</th>
@@ -113,7 +112,68 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="4" class="px-6 py-4 text-center text-gray-500 italic">Belum ada data laporan.</td>
+                                <td colspan="6" class="px-6 py-4 text-center text-gray-500 italic">Belum ada data laporan.</td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+
+                <div class="flex justify-between items-center mb-4 border-b pb-2">
+                    <h3 class="text-lg font-bold text-gray-900">🔄 Riwayat Pengajuan Mutasi</h3>
+
+                    <a href="{{ route('tu.mutation.create') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded text-sm shadow flex items-center gap-2">
+                        <span>➕</span> Ajukan Mutasi
+                    </a>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Siswa</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tujuan Cabang</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @forelse($mutations as $mutation)
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    {{ $mutation->created_at->format('d/m/Y') }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                    {{ $mutation->nasabah->name }}
+                                    <div class="text-xs text-gray-400">Rek: {{ $mutation->nasabah->account_number }}</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    {{ $mutation->toBranch->name }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    @if($mutation->status == 'pending')
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                        ⏳ Menunggu
+                                    </span>
+                                    @elseif($mutation->status == 'approved')
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                        ✅ Disetujui
+                                    </span>
+                                    @else
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                        ❌ Ditolak
+                                    </span>
+                                    @endif
+                                </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500 italic">
+                                    Belum ada pengajuan mutasi siswa.
+                                </td>
                             </tr>
                             @endforelse
                         </tbody>
@@ -122,6 +182,7 @@
             </div>
         </div>
     </div>
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     @if(session('success'))
@@ -139,8 +200,7 @@
     <script>
         Swal.fire({
             title: 'Gagal!',
-            // Ambil error pertama yang muncul
-            text: "{{ $errors->first() }}", 
+            text: "{{ $errors->first() }}",
             icon: 'error',
             confirmButtonText: 'Oke',
             confirmButtonColor: '#d33',
