@@ -6,47 +6,60 @@
     </x-slot>
 
     <div class="py-12">
+        
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 mb-6">
-                <h3 class="text-lg font-bold mb-4 text-gray-900 border-b pb-2">📄 Input Setoran Baru</h3>
-
-                <form action="{{ route('tu.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
-                    @csrf
-                    <div>
-                        <label class="block font-medium text-sm text-gray-700">Pilih Nasabah (Penabung)</label>
-                        <select name="nasabah_id" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                            <option value="">-- Pilih Nasabah --</option>
-                            @foreach($nasabahs as $nasabah)
-                            <option value="{{ $nasabah->id }}">
-                                {{ $nasabah->name }} - (Rek: {{ $nasabah->account_number }})
-                            </option>
-                            @endforeach
-                        </select>
+        {{-- GRID MENU UTAMA --}}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                
+                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 border-l-4 border-green-500 hover:shadow-md transition">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 rounded-full bg-green-100 text-green-600">
+                            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-bold text-gray-700">Setor Tunai</h4>
+                            <p class="text-gray-500 text-xs">Input tabungan masuk.</p>
+                        </div>
                     </div>
+                    <a href="{{ route('tu.report.create') }}" class="block w-full text-center px-4 py-2 bg-green-600 text-white rounded-md font-bold hover:bg-green-700 transition">
+                        + Input Setoran
+                    </a>
+                </div>
 
-                    <div>
-                        <label class="block font-medium text-sm text-gray-700">Jumlah Uang (Rp)</label>
-                        <input type="number" name="amount" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" placeholder="Contoh: 1000000" required>
+                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 border-l-4 border-blue-500 hover:shadow-md transition">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-bold text-gray-700">Mutasi Siswa</h4>
+                            <p class="text-gray-500 text-xs">Pindah cabang sekolah.</p>
+                        </div>
                     </div>
+                    <a href="{{ route('tu.mutation.create') }}" class="block w-full text-center px-4 py-2 bg-blue-600 text-white rounded-md font-bold hover:bg-blue-700 transition">
+                        🔁 Ajukan Mutasi
+                    </a>
+                </div>
 
-                    <div>
-                        <label class="block font-medium text-sm text-gray-700">Keterangan</label>
-                        <input type="text" name="description" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" placeholder="Contoh: Setoran Kas Hari Senin" required>
+                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 border-l-4 border-red-500 hover:shadow-md transition">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 rounded-full bg-red-100 text-red-600">
+                            {{-- Ikon Uang Keluar --}}
+                            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-bold text-gray-700">Penarikan Tunai</h4>
+                            <p class="text-gray-500 text-xs">Ambil saldo tabungan.</p>
+                        </div>
                     </div>
+                    <a href="{{ route('tu.withdrawal.create') }}" class="block w-full text-center px-4 py-2 bg-red-600 text-white rounded-md font-bold hover:bg-red-700 transition">
+                        💸 Input Penarikan
+                    </a>
+                </div>
 
-                    <div>
-                        <label class="block font-medium text-sm text-gray-700">Bukti Transfer (Foto)</label>
-                        <input type="file" name="proof_image" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" required>
-                    </div>
-
-                    <div class="flex items-center justify-end mt-4">
-                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded shadow">
-                            Kirim Laporan
-                        </button>
-                    </div>
-                </form>
             </div>
+            {{-- END GRID MENU --}}    
+
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-8">
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-blue-500">
@@ -125,9 +138,6 @@
                 <div class="flex justify-between items-center mb-4 border-b pb-2">
                     <h3 class="text-lg font-bold text-gray-900">🔄 Riwayat Pengajuan Mutasi</h3>
 
-                    <a href="{{ route('tu.mutation.create') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded text-sm shadow flex items-center gap-2">
-                        <span>➕</span> Ajukan Mutasi
-                    </a>
                 </div>
 
                 <div class="overflow-x-auto">

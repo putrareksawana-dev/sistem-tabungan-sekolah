@@ -25,10 +25,15 @@ Route::middleware(['auth'])->group(function () {
     // 2. Area TU
     Route::middleware('role:tu')->prefix('tu')->name('tu.')->group(function () {
         Route::get('/', [TuController::class, 'index'])->name('dashboard');
-        Route::post('/store', [TuController::class, 'store'])->name('store');
-        // 5. FITUR MUTASI (PINDAH CABANG) ===
+        // FITUR SETORAN
+        Route::get('/setoran', [TuController::class, 'createReport'])->name('report.create'); 
+        Route::post('/setoran', [TuController::class, 'store'])->name('store');
+        //FITUR MUTASI (PINDAH CABANG)
         Route::get('/mutasi', [TuController::class, 'createMutation'])->name('mutation.create');
         Route::post('/mutasi', [TuController::class, 'storeMutation'])->name('mutation.store');
+        // FITUR PENARIKAN
+        Route::get('/penarikan', [TuController::class, 'createWithdrawal'])->name('withdrawal.create');
+        Route::post('/penarikan', [TuController::class, 'storeWithdrawal'])->name('withdrawal.store');
     });
 
     // 3. Area Auditor
